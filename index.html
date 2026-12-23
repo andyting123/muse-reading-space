@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse 讀書空間</title>
+<meta name="description" content="繁體中文讀書空間：八大分類64本書、每日一書、閱讀路徑、概要精華。">
+<style>
+:root{--bg:#12241c;--panel:#1b352a;--card:#fffaf0;--ink:#21312a;--muted:#6b7a72;--accent:#c98a3d;--wood:#8a5a33;--line:#e5dcc8}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#0e2018,#173528);color:#f3ecdd;min-height:100vh}
+header{padding:20px 16px 8px;max-width:960px;margin:auto}h1{margin:0;font-size:28px;letter-spacing:2px}.sub{color:#cbbf9f;font-size:14px;margin-top:4px}
+main{max-width:960px;margin:auto;padding:8px 16px 96px}
+.hero{background:linear-gradient(135deg,#234636,#162e22);border:1px solid #35594a;border-radius:18px;padding:18px;display:flex;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero .cover{width:104px;height:148px;flex:none}
+.cover{border-radius:6px 10px 10px 6px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px;box-shadow:inset 4px 0 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.3);min-height:128px}
+.cover b{font-size:17px;line-height:1.35}.cover span{font-size:11px;opacity:.9}
+.tag{display:inline-block;background:rgba(201,138,61,.2);color:#e8c07a;border:1px solid rgba(201,138,61,.5);border-radius:999px;padding:2px 10px;font-size:12px;margin:2px 4px 2px 0}
+h2{font-size:19px;margin:26px 0 10px}
+.search{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #35594a;background:#10241b;color:#f3ecdd;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{flex:none;border:1px solid #35594a;background:#162e22;color:#e8dfc8;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.shelf{margin-top:18px}.shelf h3{margin:0 0 8px;font-size:16px;color:#e8c07a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding-bottom:14px;border-bottom:10px solid var(--wood);border-radius:4px}
+.book{background:transparent;border:0;color:inherit;text-align:left;cursor:pointer;padding:0}
+.book .cover{height:170px}.book .t{font-weight:700;margin-top:8px;font-size:15px}.book .a{color:#b9ac8d;font-size:12px;margin-top:2px}
+.path{background:var(--panel);border:1px solid #35594a;border-radius:16px;padding:16px;margin-bottom:14px}
+.path h3{margin:0 0 4px}.path p{color:#cbbf9f;font-size:14px;margin:4px 0 12px}
+.step{display:flex;gap:12px;padding:10px 0;border-top:1px dashed #35594a;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;color:inherit;text-align:left}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.step small{color:#b9ac8d;display:block;margin-top:2px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(14,32,24,.96);border-top:1px solid #35594a;display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:#b9ac8d;padding:12px 0 10px;font-size:14px;cursor:pointer}
+nav button.on{color:#e8c07a;font-weight:700}
+#detail{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;display:none}
+#detail.open{display:block}
+.detail-in{max-width:760px;margin:auto;padding:16px 16px 60px}
+.back{background:none;border:1px solid #35594a;color:#e8dfc8;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px}
+.dhead{display:flex;gap:18px;margin-top:18px}.dhead .cover{width:130px;height:186px;flex:none}.dhead .cover b{font-size:20px}
+.meta{color:#cbbf9f;font-size:14px;line-height:1.9}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.btn{border:1px solid #35594a;background:#162e22;color:#e8dfc8;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;margin-top:14px;line-height:1.85;font-size:15.5px}
+.card h3{margin:0 0 8px}.card p{margin:0 0 12px}
+.essence{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0}.essence b{display:block;margin-bottom:2px}
+.empty{color:#b9ac8d;text-align:center;padding:40px 0}
+footer{color:#8fa398;font-size:12px;text-align:center;padding:24px 16px 8px;line-height:1.8}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}.book .cover{height:138px}.cover b{font-size:14px}.hero .cover{width:88px;height:126px}}
+</style>
+</head>
+<body>
+<header><h1>📚 Muse 讀書空間</h1><div class="sub">八大分類 · 64 本書 · 每日一書 · 閱讀路徑</div></header>
+<main>
+<section id="view-today"></section>
+<section id="view-shelf" hidden>
+  <input class="search" id="q" type="search" placeholder="搜尋書名、作者…">
+  <div class="chips" id="chips"></div>
+  <div id="shelf"></div>
+</section>
+<section id="view-paths" hidden><h2>閱讀路徑</h2><div id="paths"></div></section>
+<section id="view-mine" hidden><h2>我的書單</h2><div class="chips" id="mine-chips"></div><div id="mine"></div></section>
+<footer>概要精華為原創整理，並非書籍原文。收藏與閱讀狀態只保存在你部裝置嘅瀏覽器（localStorage）。</footer>
+</main>
+<nav>
+<button data-view="today" class="on">今日</button><button data-view="shelf">書架</button><button data-view="paths">路徑</button><button data-view="mine">我的書單</button>
+</nav>
+<div id="detail"><div class="detail-in" id="detail-in"></div></div>
+<script src="data.js"></script>
+<script>
+const COLORS={"自我成長":"#2e7d5b","財經投資":"#8a6d1f","心理思維":"#5b4a8a","歷史人文":"#7a3b2e","文學小說":"#9c4a6e","科幻奇幻":"#24507a","商業管理":"#37474f","健康生活":"#4a7a2e"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId=id=>BOOKS.find(b=>b.id===id);
+let store={};try{store=JSON.parse(localStorage.getItem("muse-reading-space")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("muse-reading-space",JSON.stringify(store))}catch(e){}};
+const state=id=>store[id]||{};
+function setState(id,patch){store[id]={...state(id),...patch};save();renderMine();}
+function cover(b){return `<div class="cover" style="background:linear-gradient(160deg,${COLORS[b.category]},#14251d)"><b>${esc(b.titleZh)}</b><span>${esc(b.authorZh)}</span></div>`}
+function bookCard(b){const s=state(b.id);return `<button class="book" onclick="openBook(${b.id})">${cover(b)}<div class="t">${esc(b.titleZh)}${s.fav?" ⭐":""}</div><div class="a">${esc(b.authorZh)} · ${esc(b.difficulty)}${NOTES[b.id]?" · 有概要":""}</div></button>`}
+// 每日一書：按日期確定性輪換分類，再喺分類內輪換
+function dailyBook(){const now=new Date();const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);const cat=CATEGORIES[day%CATEGORIES.length];const inCat=BOOKS.filter(b=>b.category===cat);return inCat[Math.floor(day/CATEGORIES.length)%inCat.length]}
+function renderToday(){const b=dailyBook();const d=new Date();
+$("#view-today").innerHTML=`<h2>今日一書 · ${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日</h2>
+<div class="hero" onclick="openBook(${b.id})" style="cursor:pointer">${cover(b)}<div><span class="tag">${esc(b.category)}</span><span class="tag">${esc(b.difficulty)}</span><span class="tag">約${b.readingHours}小時</span>
+<h3 style="margin:8px 0 4px;font-size:22px">${esc(b.titleZh)}</h3><div style="color:#cbbf9f">${esc(b.authorZh)} · ${b.year}年</div>
+${b.tagline?`<p style="line-height:1.7">${esc(b.tagline)}</p>`:`<p style="color:#b9ac8d">概要未收錄，撳入去睇書籍資料。</p>`}</div></div>
+<h2>書架概覽</h2><div class="grid">${CATEGORIES.map(c=>{const first=BOOKS.find(b=>b.category===c);return `<button class="book" onclick="goShelf('${c}')">${cover(first)}<div class="t">${c}</div><div class="a">8 本書</div></button>`}).join("")}</div>`}
+let curCat="全部";
+function renderChips(){$("#chips").innerHTML=["全部",...CATEGORIES].map(c=>`<button class="chip ${c===curCat?"on":""}" onclick="curCat='${c}';renderChips();renderShelf()">${c}</button>`).join("")}
+function renderShelf(){const q=$("#q").value.trim().toLowerCase();
+const match=b=>(curCat==="全部"||b.category===curCat)&&(!q||(b.titleZh+b.titleOriginal+b.authorZh+b.authorOriginal).toLowerCase().includes(q));
+const cats=curCat==="全部"?CATEGORIES:[curCat];
+const html=cats.map(c=>{const list=BOOKS.filter(b=>b.category===c&&match(b));return list.length?`<div class="shelf"><h3>${c}（${list.length}）</h3><div class="grid">${list.map(bookCard).join("")}</div></div>`:""}).join("");
+$("#shelf").innerHTML=html||`<div class="empty">搵唔到符合嘅書，試下其他關鍵字。</div>`}
+function goShelf(c){curCat=c;switchView("shelf");renderChips();renderShelf()}
+function renderPaths(){$("#paths").innerHTML=PATHS.map(p=>`<div class="path"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>${p.steps.map((s,i)=>{const b=byId(s[0]);return `<button class="step" onclick="openBook(${b.id})"><span class="n">${i+1}</span><span><b>${esc(b.titleZh)}</b> · ${esc(s[1])}<small>${esc(s[2])}</small></span></button>`}).join("")}</div>`).join("")}
+let mineFilter="全部";
+function renderMine(){const filters=["全部","收藏","想讀","閱讀中","已讀"];
+$("#mine-chips").innerHTML=filters.map(f=>`<button class="chip ${f===mineFilter?"on":""}" onclick="mineFilter='${f}';renderMine()">${f}</button>`).join("");
+const list=BOOKS.filter(b=>{const s=state(b.id);return mineFilter==="全部"?(s.fav||s.status):mineFilter==="收藏"?s.fav:s.status===mineFilter});
+$("#mine").innerHTML=list.length?`<div class="grid" style="border:0">${list.map(bookCard).join("")}</div>`:`<div class="empty">呢度仲係空嘅。去書架撳一本書，加入收藏或者標記想讀啦。</div>`}
+let speaking=false;
+function speak(id){const n=NOTES[id];if(!n||!("speechSynthesis" in window))return;
+if(speaking){speechSynthesis.cancel();speaking=false;return}
+const b=byId(id);const text=`${b.titleZh}。概要。${n.summary.join("")}精華。${n.essence.map(e=>e[0]+"。"+e[1]).join("")}`;
+const u=new SpeechSynthesisUtterance(text);u.lang="zh-HK";const v=speechSynthesis.getVoices().find(v=>/zh[-_]HK|yue/i.test(v.lang+v.name))||speechSynthesis.getVoices().find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;
+u.onend=u.onerror=()=>{speaking=false};speaking=true;speechSynthesis.speak(u)}
+function openBook(id){const b=byId(id),s=state(id),n=NOTES[id];
+$("#detail-in").innerHTML=`<button class="back" onclick="closeBook()">← 返回</button>
+<div class="dhead">${cover(b)}<div><span class="tag">${esc(b.category)}</span><span class="tag">${esc(b.difficulty)}</span>
+<h2 style="margin:8px 0 4px;font-size:24px">${esc(b.titleZh)}</h2><div style="color:#b9ac8d">${esc(b.titleOriginal)}</div>
+<div class="meta">作者：${esc(b.authorZh)}（${esc(b.authorOriginal)}）<br>年份：${b.year} 年<br>頁數：${b.pages?b.pages+" 頁":"未標明"}<br>預計閱讀時間：約 ${b.readingHours} 小時</div></div></div>
+${b.tagline?`<p style="line-height:1.8;color:#e8c07a">${esc(b.tagline)}</p>`:""}
+<div class="btns">
+<button class="btn ${s.fav?"on":""}" onclick="setState(${id},{fav:${!s.fav}});openBook(${id})">${s.fav?"⭐ 已收藏":"☆ 收藏"}</button>
+${["想讀","閱讀中","已讀"].map(st=>`<button class="btn ${s.status===st?"on":""}" onclick="setState(${id},{status:'${s.status===st?"":st}'});openBook(${id})">${st}</button>`).join("")}
+${n?`<button class="btn" onclick="speak(${id})">🔊 朗讀概要</button>`:""}
+</div>
+${n?`<div class="card"><h3>概要</h3>${n.summary.map(p=>`<p>${esc(p)}</p>`).join("")}<h3 style="margin-top:18px">精華要點</h3>${n.essence.map(e=>`<div class="essence"><b>${esc(e[0])}</b>${esc(e[1])}</div>`).join("")}<p style="color:#6b7a72;font-size:13px">以上為原創整理，並非書籍原文。</p></div>`
+:`<div class="card"><h3>概要未收錄</h3><p>呢本書嘅概要精華暫時未收錄喺公開版。你可以先加入「想讀」，跟住閱讀路徑慢慢讀。</p></div>`}`;
+$("#detail").classList.add("open");$("#detail").scrollTop=0}
+function closeBook(){if("speechSynthesis" in window)speechSynthesis.cancel();speaking=false;$("#detail").classList.remove("open");renderToday();renderShelf()}
+function switchView(v){["today","shelf","paths","mine"].forEach(x=>$("#view-"+x).hidden=x!==v);
+document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("on",btn.dataset.view===v));window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>switchView(btn.dataset.view));
+$("#q").addEventListener("input",renderShelf);
+renderToday();renderChips();renderShelf();renderPaths();renderMine();
+</script>
+</body>
+</html>
